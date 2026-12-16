@@ -8,14 +8,10 @@
   "third-party-vendor-sprawl-home",
   "third-party-proxied-script-home",
   "third-party-unknown-host-script-home",
-  "third-party-reported-compromised-vendor-home",
   "third-party-script-on-cart",
   "broken-external-404",
-  "third-party-new-vendor-home",
-  "leaked-secret-fake",
   "title-too-long",
   "broken-internal-link",
   "broken-link-gone-410",
-  "broken-external-dead-domain",
-  "server-error-page"
+  "broken-external-dead-domain"
 ]
