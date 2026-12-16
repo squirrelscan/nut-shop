@@ -13,5 +13,9 @@
   "title-too-long",
   "broken-internal-link",
   "broken-link-gone-410",
-  "broken-external-dead-domain"
+  "broken-external-dead-domain",
+  "leaked-secret-fake",
+  "third-party-new-vendor-home",
+  "third-party-reported-compromised-vendor-home",
+  "server-error-page"
 ]

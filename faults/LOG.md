@@ -301,3 +301,7 @@ One line per toggle: ISO time, action, fault id. Used to measure time-to-detect 
 - 2026-12-16T03:01:33.349Z off third-party-new-vendor-home @c00ea83
 - 2026-12-16T03:01:33.397Z off third-party-reported-compromised-vendor-home @c00ea83
 - 2026-12-16T03:01:33.442Z off server-error-page @c00ea83
+- 2026-12-16T03:29:27.352Z on leaked-secret-fake @aca5b9a
+- 2026-12-16T03:29:28.543Z on third-party-new-vendor-home @aca5b9a
+- 2026-12-16T03:29:29.218Z on third-party-reported-compromised-vendor-home @aca5b9a
+- 2026-12-16T03:29:29.595Z on server-error-page @aca5b9a
