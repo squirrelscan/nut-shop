@@ -35,3 +35,24 @@ export const inlineTokenScript = (): string =>
   `window.__DEPLOY_INFO__ = { env: "production", githubToken: "${fakeTokenValue()}" };`;
 
 export const TOKEN_PAGE_PATH = "/contact";
+
+/**
+ * FAKE test credential for the `leaked-aws-key-fake` fault (retention alerts, phase 0, 2026-12-16):
+ * the shape of an AWS access key id and secret access key, typed at random for this demo store and
+ * never issued by AWS or anyone else. It must never be tested against any service. Assembled at
+ * request time so no contiguous copy sits in the repository. A different secret type on a different
+ * page from the Stripe and GitHub fakes, so an audit sees a never-before-seen critical leak.
+ */
+const AWS_ID_PARTS = ["AKIA", "QX7N", "M4TB", "Z9KD", "W2RF"] as const;
+const AWS_SECRET_PARTS = ["vH8kQz2Lr0", "Tn5WpXc7Yd", "Fb3Mj9Gs4K", "eA6uRqNt1o"] as const;
+
+export const fakeAwsKeyId = (): string => AWS_ID_PARTS.join("");
+export const fakeAwsSecret = (): string => AWS_SECRET_PARTS.join("");
+
+export const awsConfigScript = (): string =>
+  `window.__UPLOAD_CONFIG__ = { bucket: "nutshop-uploads", region: "ap-southeast-2", accessKeyId: "${fakeAwsKeyId()}", secretAccessKey: "${fakeAwsSecret()}" };`;
+
+/** Same value in a small JS asset (served by /_fault/upload-config.js only while the fault is on). */
+export const awsConfigAsset = (): string => `${awsConfigScript()}\n`;
+
+export const AWS_KEY_PAGE_PATH = "/about";

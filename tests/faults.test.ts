@@ -14,7 +14,7 @@ import {
   thirdPartyLoads,
   thirdPartyScriptOrigins,
 } from "#/seo/third-party-faults";
-import { fakeSecretKey, fakeTokenValue } from "#/seo/fake-secret";
+import { fakeAwsKeyId, fakeSecretKey, fakeTokenValue } from "#/seo/fake-secret";
 import { fakeAccountPassword, fakeApiKey, fakeDbPassword, probeRoute } from "#/seo/fake-probe-data";
 import {
   canonicalOf,
@@ -44,7 +44,9 @@ const json = (v: unknown) => JSON.stringify(v);
 const probes: Record<FaultId, Probe> = {
   "broken-internal-link": {
     render: () => pages.product("raw-almonds"),
-    on: (html: string) => html.includes("/products/almond-brittle-deluxe") && html.includes("/products/pecan-praline-gone"),
+    on: (html: string) =>
+      html.includes("/products/almond-brittle-deluxe") &&
+      html.includes("/products/pecan-praline-gone"),
   },
   "broken-link-gone-410": {
     render: () => pages.staticPage("about"),
@@ -185,7 +187,8 @@ const probes: Record<FaultId, Probe> = {
   "html-lang-missing": { render: () => String(htmlLang()), on: has("undefined") },
   "low-contrast-text": {
     render: () => pages.home(),
-    on: (html: string) => html.includes("color:#b9b9b9") && html.includes("background-color:#fbf4e6"),
+    on: (html: string) =>
+      html.includes("color:#b9b9b9") && html.includes("background-color:#fbf4e6"),
   },
   "leaked-secret-fake": {
     render: () => json(productHead(product("crunchy-peanut-butter")).scripts),
@@ -238,6 +241,14 @@ const probes: Record<FaultId, Probe> = {
   "third-party-new-vendor-home": {
     render: () => json(homeHead().links),
     on: has('"rel":"preload","as":"script","href":"https://snap.licdn.com/'),
+  },
+  "third-party-never-seen-vendor-home": {
+    render: () => json(homeHead().links),
+    on: has('"rel":"preload","as":"script","href":"https://cdn.segment.com/'),
+  },
+  "leaked-aws-key-fake": {
+    render: () => json(staticHead(STATIC_PAGES.about).scripts),
+    on: has(fakeAwsKeyId()),
   },
 };
 

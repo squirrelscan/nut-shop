@@ -17,5 +17,7 @@
   "leaked-secret-fake",
   "third-party-new-vendor-home",
   "third-party-reported-compromised-vendor-home",
-  "server-error-page"
+  "server-error-page",
+  "leaked-aws-key-fake",
+  "third-party-never-seen-vendor-home"
 ]

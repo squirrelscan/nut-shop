@@ -36,7 +36,8 @@ export const FAULTS = [
     id: "broken-internal-link",
     category: "links",
     title: "Link to a product slug that does not exist",
-    breaks: "Adds related-products links to /products/almond-brittle-deluxe and /products/pecan-praline-gone (the second added 11-19 for the #4917 broken-link alert re-test), both 404.",
+    breaks:
+      "Adds related-products links to /products/almond-brittle-deluxe and /products/pecan-praline-gone (the second added 11-19 for the #4917 broken-link alert re-test), both 404.",
     pages: ["/products/raw-almonds"],
     expectedRule: "links/broken-links",
     confidence: C,
@@ -363,6 +364,28 @@ export const FAULTS = [
     severity: "critical",
   },
   {
+    id: "leaked-aws-key-fake",
+    category: "security",
+    title: "Fake AWS-style access key and secret on the about page",
+    breaks:
+      "About page head has an inline config script and /_fault/upload-config.js with an AWS-shaped access key id and secret access key (assembled at request time from parts in src/seo/fake-secret.ts, never committed whole). Typed at random for this demo store, never issued by AWS: a fake that must never be tested against any service. A secret type and page the site never had before, so an audit sees a brand-new critical leak (retention alerts, phase 0).",
+    pages: ["/about"],
+    expectedRule: "security/leaked-secrets",
+    confidence: C,
+    severity: "critical",
+  },
+  {
+    id: "third-party-never-seen-vendor-home",
+    category: "security",
+    title: "A vendor the site has never loaded appears on the home page (Segment)",
+    breaks:
+      "Home page requests a placeholder Segment analytics URL (cdn.segment.com) with a preload link, never executed; the placeholder path answers an error. Segment was never loaded by any other fault, so the third-party baseline sees a brand-new vendor (retention alerts, phase 0).",
+    pages: ["/"],
+    expectedRule: "third-party/vendor-count",
+    confidence: C,
+    severity: "low",
+  },
+  {
     id: "title-too-long",
     category: "meta",
     title: "Product title over 70 characters",
@@ -427,7 +450,8 @@ export const FAULTS = [
     id: "low-contrast-text",
     category: "a11y",
     title: "Low-contrast text",
-    breaks: "Home hero tagline rendered #b9b9b9 on the #fbf4e6 page cream, both set inline so the audit can measure the pair (the rule skips stylesheet backgrounds).",
+    breaks:
+      "Home hero tagline rendered #b9b9b9 on the #fbf4e6 page cream, both set inline so the audit can measure the pair (the rule skips stylesheet backgrounds).",
     pages: ["/"],
     expectedRule: "a11y/color-contrast",
     confidence: C,

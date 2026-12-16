@@ -128,6 +128,11 @@ export const THIRD_PARTY_GROUPS: readonly Group[] = [
     loads: [fetchOnly("https://cdn.debugbear.com/nutshopdemo0.js")],
   },
   {
+    id: "third-party-never-seen-vendor-home",
+    path: "/",
+    loads: [fetchOnly("https://cdn.segment.com/analytics.js/v1/nutshopdemo0/analytics.min.js")],
+  },
+  {
     id: "third-party-new-vendor-home",
     path: "/",
     loads: [
