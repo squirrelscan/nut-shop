@@ -408,6 +408,17 @@ export const FAULTS = [
     severity: "low",
   },
   {
+    id: "third-party-uncatalogued-host-2-home",
+    category: "security",
+    title: "A second script host no catalogue knows appears on the home page (cdn.esm.sh)",
+    breaks:
+      "Home page preloads a placeholder script URL on cdn.esm.sh, never executed. The host is in no vendor catalogue and the site never loaded it, so the uncatalogued-script-host informational notice should fire (retention loop v2 rerun after squirrelscan/repo#6045; squirrelscan/repo#6033).",
+    pages: ["/"],
+    expectedRule: "third-party/vendor-count",
+    confidence: C,
+    severity: "low",
+  },
+  {
     id: "title-too-long",
     category: "meta",
     title: "Product title over 70 characters",

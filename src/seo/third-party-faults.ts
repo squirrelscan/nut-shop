@@ -141,6 +141,14 @@ export const THIRD_PARTY_GROUPS: readonly Group[] = [
     loads: [fetchOnly("https://cdn.statically.io/gh/nutshopdemo0/assets/main/widget.min.js")],
   },
   {
+    // Loop v2 rerun (2026-12-17): a second never-seen uncatalogued script host (cdn.esm.sh had no tp_unknown_domain
+    // row in prod), because cdn.statically.io was observed while third-party alerts were dark (#6045) and so is no
+    // longer new for this site. Placeholder path, preload only, never executed.
+    id: "third-party-uncatalogued-host-2-home",
+    path: "/",
+    loads: [fetchOnly("https://cdn.esm.sh/nutshopdemo0-widget@0.0.1/index.js")],
+  },
+  {
     id: "third-party-new-vendor-home",
     path: "/",
     loads: [

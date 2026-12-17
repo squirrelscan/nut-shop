@@ -254,6 +254,10 @@ const probes: Record<FaultId, Probe> = {
     render: () => json(staticHead(STATIC_PAGES.shipping).scripts),
     on: has(fakeAwsKeyId2()),
   },
+  "third-party-uncatalogued-host-2-home": {
+    render: () => json(homeHead().links),
+    on: has('"rel":"preload","as":"script","href":"https://cdn.esm.sh/'),
+  },
   "third-party-uncatalogued-host-home": {
     render: () => json(homeHead().links),
     on: has('"rel":"preload","as":"script","href":"https://cdn.statically.io/'),
