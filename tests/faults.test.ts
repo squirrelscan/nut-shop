@@ -14,7 +14,7 @@ import {
   thirdPartyLoads,
   thirdPartyScriptOrigins,
 } from "#/seo/third-party-faults";
-import { fakeAwsKeyId, fakeSecretKey, fakeTokenValue } from "#/seo/fake-secret";
+import { fakeAwsKeyId, fakeAwsKeyId2, fakeSecretKey, fakeTokenValue } from "#/seo/fake-secret";
 import { fakeAccountPassword, fakeApiKey, fakeDbPassword, probeRoute } from "#/seo/fake-probe-data";
 import {
   canonicalOf,
@@ -249,6 +249,14 @@ const probes: Record<FaultId, Probe> = {
   "leaked-aws-key-fake": {
     render: () => json(staticHead(STATIC_PAGES.about).scripts),
     on: has(fakeAwsKeyId()),
+  },
+  "leaked-aws-key-fake-2": {
+    render: () => json(staticHead(STATIC_PAGES.shipping).scripts),
+    on: has(fakeAwsKeyId2()),
+  },
+  "third-party-uncatalogued-host-home": {
+    render: () => json(homeHead().links),
+    on: has('"rel":"preload","as":"script","href":"https://cdn.statically.io/'),
   },
 };
 

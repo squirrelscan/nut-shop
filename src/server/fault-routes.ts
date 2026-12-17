@@ -1,5 +1,5 @@
 import { fault } from "../../faults/runtime";
-import { awsConfigAsset, leakedConfigAsset } from "#/seo/fake-secret";
+import { awsConfigAsset, awsConfigAsset2, leakedConfigAsset } from "#/seo/fake-secret";
 import { SITE } from "#/config/site";
 
 /** Endpoints under /_fault/. They exist in every state (shop-config.js only while its fault is on); faults mostly decide whether anything links to them. */
@@ -54,6 +54,14 @@ export function faultRoute(request: Request): Response | Promise<Response> | nul
       // Only exists while the fault is on; otherwise a plain 404.
       return fault("leaked-aws-key-fake")
         ? new Response(awsConfigAsset(), {
+            status: 200,
+            headers: { "content-type": "text/javascript; charset=utf-8" },
+          })
+        : new Response("Not found\n", { status: 404 });
+    case "/_fault/media-config.js":
+      // Only exists while the fault is on; otherwise a plain 404.
+      return fault("leaked-aws-key-fake-2")
+        ? new Response(awsConfigAsset2(), {
             status: 200,
             headers: { "content-type": "text/javascript; charset=utf-8" },
           })

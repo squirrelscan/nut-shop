@@ -133,6 +133,14 @@ export const THIRD_PARTY_GROUPS: readonly Group[] = [
     loads: [fetchOnly("https://cdn.segment.com/analytics.js/v1/nutshopdemo0/analytics.min.js")],
   },
   {
+    // Retention alerts loop v2 (2026-12-17): a script host no catalogue knows and the site never loaded
+    // (cdn.statically.io had no tp_unknown_domain row and no signature match in prod). Placeholder path,
+    // preload only, never executed.
+    id: "third-party-uncatalogued-host-home",
+    path: "/",
+    loads: [fetchOnly("https://cdn.statically.io/gh/nutshopdemo0/assets/main/widget.min.js")],
+  },
+  {
     id: "third-party-new-vendor-home",
     path: "/",
     loads: [

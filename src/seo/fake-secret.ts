@@ -56,3 +56,23 @@ export const awsConfigScript = (): string =>
 export const awsConfigAsset = (): string => `${awsConfigScript()}\n`;
 
 export const AWS_KEY_PAGE_PATH = "/about";
+
+/**
+ * A SECOND fake AWS-shaped key pair for the `leaked-aws-key-fake-2` fault (retention alerts loop v2,
+ * 2026-12-17): different values on a different page, so an audit sees a NEW distinct critical leak
+ * while the first one may still be open. Typed at random for this demo store, never issued by AWS or
+ * anyone else; it must never be tested against any service. Assembled at request time from parts.
+ */
+const AWS2_ID_PARTS = ["AKIA", "R8PW", "J2LC", "V6HN", "T4QS"] as const;
+const AWS2_SECRET_PARTS = ["Kp4Xz9Wm2Q", "Lr7Tb3Nv8Y", "Hc5Jd1Fs6G", "uE9oPq2Wk7"] as const;
+
+export const fakeAwsKeyId2 = (): string => AWS2_ID_PARTS.join("");
+export const fakeAwsSecret2 = (): string => AWS2_SECRET_PARTS.join("");
+
+export const awsConfigScript2 = (): string =>
+  `window.__MEDIA_CONFIG__ = { bucket: "nutshop-media", region: "us-east-1", accessKeyId: "${fakeAwsKeyId2()}", secretAccessKey: "${fakeAwsSecret2()}" };`;
+
+/** Same value in a small JS asset (served by /_fault/media-config.js only while the fault is on). */
+export const awsConfigAsset2 = (): string => `${awsConfigScript2()}\n`;
+
+export const AWS_KEY_2_PAGE_PATH = "/shipping-and-returns";

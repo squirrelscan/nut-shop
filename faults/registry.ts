@@ -386,6 +386,28 @@ export const FAULTS = [
     severity: "low",
   },
   {
+    id: "leaked-aws-key-fake-2",
+    category: "security",
+    title: "A second, different fake AWS-style key pair on the shipping page",
+    breaks:
+      "Shipping and returns page head has an inline config script and /_fault/media-config.js with a SECOND AWS-shaped access key id and secret access key, different values from leaked-aws-key-fake (assembled at request time from parts in src/seo/fake-secret.ts). Typed at random, never issued by AWS: a fake that must never be tested against any service. Tests whether a new distinct critical leak alerts while another leaked-secret issue is still open (retention alerts, loop v2).",
+    pages: ["/shipping-and-returns"],
+    expectedRule: "security/leaked-secrets",
+    confidence: C,
+    severity: "critical",
+  },
+  {
+    id: "third-party-uncatalogued-host-home",
+    category: "security",
+    title: "A script host no catalogue knows appears on the home page (cdn.statically.io)",
+    breaks:
+      "Home page preloads a placeholder script URL on cdn.statically.io, never executed; the placeholder path answers an error. The host is in no vendor catalogue and the site never loaded it, so the uncatalogued-script-host informational notice should fire (retention alerts, loop v2; squirrelscan/repo#6033).",
+    pages: ["/"],
+    expectedRule: "third-party/vendor-count",
+    confidence: C,
+    severity: "low",
+  },
+  {
     id: "title-too-long",
     category: "meta",
     title: "Product title over 70 characters",

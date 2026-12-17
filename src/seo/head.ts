@@ -4,10 +4,12 @@ import { CATEGORIES } from "#/content/catalog";
 import type { Category, Post, Product } from "#/content/types";
 import { STATIC_PAGES, type StaticPage } from "#/content/pages";
 import {
+  AWS_KEY_2_PAGE_PATH,
   AWS_KEY_PAGE_PATH,
   LEAK_PAGE_SLUG,
   TOKEN_PAGE_PATH,
   awsConfigScript,
+  awsConfigScript2,
   inlineTokenScript,
   leakedConfigScript,
 } from "./fake-secret";
@@ -246,6 +248,9 @@ export function staticHead(page: StaticPage, extra: Node[] = []): HeadResult {
         : []),
       ...(page.path === AWS_KEY_PAGE_PATH && fault("leaked-aws-key-fake")
         ? [{ children: awsConfigScript() }, { src: "/_fault/upload-config.js" }]
+        : []),
+      ...(page.path === AWS_KEY_2_PAGE_PATH && fault("leaked-aws-key-fake-2")
+        ? [{ children: awsConfigScript2() }, { src: "/_fault/media-config.js" }]
         : []),
     ],
     nodes: [
