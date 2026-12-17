@@ -419,6 +419,17 @@ export const FAULTS = [
     severity: "low",
   },
   {
+    id: "leaked-aws-key-fake-3",
+    category: "security",
+    title: "A third, different fake AWS-style key pair on the privacy page",
+    breaks:
+      "Privacy page head has an inline config script with a THIRD AWS-shaped access key id and secret access key (parts in src/seo/fake-secret.ts). Typed at random, never issued by AWS: a fake that must never be tested against any service. Verifies squirrelscan/repo#6049: a new distinct leaked secret alerts while the site's critical leaked-secret issue is already open.",
+    pages: ["/privacy"],
+    expectedRule: "security/leaked-secrets",
+    confidence: C,
+    severity: "critical",
+  },
+  {
     id: "title-too-long",
     category: "meta",
     title: "Product title over 70 characters",

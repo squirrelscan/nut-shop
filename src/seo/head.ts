@@ -5,11 +5,13 @@ import type { Category, Post, Product } from "#/content/types";
 import { STATIC_PAGES, type StaticPage } from "#/content/pages";
 import {
   AWS_KEY_2_PAGE_PATH,
+  AWS_KEY_3_PAGE_PATH,
   AWS_KEY_PAGE_PATH,
   LEAK_PAGE_SLUG,
   TOKEN_PAGE_PATH,
   awsConfigScript,
   awsConfigScript2,
+  awsConfigScript3,
   inlineTokenScript,
   leakedConfigScript,
 } from "./fake-secret";
@@ -251,6 +253,9 @@ export function staticHead(page: StaticPage, extra: Node[] = []): HeadResult {
         : []),
       ...(page.path === AWS_KEY_2_PAGE_PATH && fault("leaked-aws-key-fake-2")
         ? [{ children: awsConfigScript2() }, { src: "/_fault/media-config.js" }]
+        : []),
+      ...(page.path === AWS_KEY_3_PAGE_PATH && fault("leaked-aws-key-fake-3")
+        ? [{ children: awsConfigScript3() }]
         : []),
     ],
     nodes: [

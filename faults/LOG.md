@@ -310,3 +310,4 @@ One line per toggle: ISO time, action, fault id. Used to measure time-to-detect 
 - 2026-12-17T05:00:36.571Z on leaked-aws-key-fake-2 @aa0cc1a
 - 2026-12-17T05:00:38.315Z on third-party-uncatalogued-host-home @aa0cc1a
 - 2026-12-17T08:04:02.651Z on third-party-uncatalogued-host-2-home @75c197a
+- 2026-12-17T09:28:27.862Z on leaked-aws-key-fake-3 @2eedf67

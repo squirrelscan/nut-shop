@@ -76,3 +76,19 @@ export const awsConfigScript2 = (): string =>
 export const awsConfigAsset2 = (): string => `${awsConfigScript2()}\n`;
 
 export const AWS_KEY_2_PAGE_PATH = "/shipping-and-returns";
+
+/**
+ * A THIRD fake AWS-shaped key pair for `leaked-aws-key-fake-3` (2026-12-17, verifies squirrelscan/repo#6049: a
+ * new distinct secret on a site whose critical leaked-secret issue is already open must alert). Typed at random,
+ * never issued by AWS or anyone else; never test it against any service. Assembled at request time from parts.
+ */
+const AWS3_ID_PARTS = ["AKIA", "M3VD", "K7XQ", "P9BT", "W5ZN"] as const;
+const AWS3_SECRET_PARTS = ["Qw8Er4Ty6U", "iO2pA5sD9f", "Gh3Jk7Lz1X", "cV6bN0mR4e"] as const;
+
+export const fakeAwsKeyId3 = (): string => AWS3_ID_PARTS.join("");
+export const fakeAwsSecret3 = (): string => AWS3_SECRET_PARTS.join("");
+
+export const awsConfigScript3 = (): string =>
+  `window.__ANALYTICS_EXPORT__ = { bucket: "nutshop-exports", region: "eu-west-1", accessKeyId: "${fakeAwsKeyId3()}", secretAccessKey: "${fakeAwsSecret3()}" };`;
+
+export const AWS_KEY_3_PAGE_PATH = "/privacy";
